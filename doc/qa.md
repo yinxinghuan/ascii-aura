@@ -26,3 +26,9 @@
 - 未达到 0.08 可见比例时不加载 43KB 原 iframe 与默认图。
 - 生成仅在图片加载/控件 change/input 发生，无 animation loop。
 - pagehide 清 timer、断 observer、iframe 置为 `about:blank`。
+
+## 标题锁定回归（2026-07-25）
+
+- 增加 `[04·04] :: PORTRAIT SIGNAL` 与 `ASCII AURA` 终端式标题。
+- 首轮 320×568 中字符头像顶缘进入标题，记为 P1；将窄屏 `<pre>` 下移 58px 后用同状态重拍关闭。
+- 证据：`_qa/ui/title-lockup-v1/before-390x844.png`、`after-390x844.png`、`after-320x568.png`、`recheck-320x568.png`。

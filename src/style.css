@@ -41,6 +41,42 @@ body { background: #000; overscroll-behavior: none; }
   font-size: 9px;
   letter-spacing: .16em;
 }
+.aa__title-lockup {
+  position: absolute;
+  z-index: 4;
+  top: max(22px, calc(env(safe-area-inset-top) + 18px));
+  left: 18px;
+  color: #f1f1f1;
+  font-family: Consolas, Monaco, "Liberation Mono", monospace;
+  pointer-events: none;
+}
+.aa__title-lockup > span {
+  display: block;
+  margin: 0 0 7px 1px;
+  color: rgba(255,255,255,.46);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+.aa__title-lockup h1 {
+  margin: 0;
+  font-size: clamp(34px, 11vw, 43px);
+  line-height: .78;
+  font-weight: 800;
+  letter-spacing: -.08em;
+  text-shadow: 3px 0 rgba(255,255,255,.14);
+}
+.aa__title-lockup h1 b { display: block; font-weight: inherit; }
+.aa__title-lockup h1 b:last-child::before {
+  content: "> ";
+  color: rgba(255,255,255,.38);
+  font-size: .55em;
+  vertical-align: .16em;
+}
+body:has(#alteru-guest-banner) .aa__title-lockup {
+  top: max(88px, calc(env(safe-area-inset-top) + 84px));
+}
+.aa--baseline .aa__title-lockup { display: none; }
 .aa__progress {
   position: absolute;
   z-index: 3;
@@ -106,6 +142,10 @@ body { background: #000; overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .aa__veil i { animation-duration: 2.4s; }
   .aa__ghost.is-showing { animation-name: aa-ghost-swipe-reduced; }
+}
+@media (max-width: 340px) {
+  .aa__title-lockup { left: 14px; }
+  .aa__title-lockup h1 { font-size: 32px; }
 }
 @keyframes aa-ghost-swipe-reduced {
   0% { opacity: 0; transform: translate3d(0,0,0); }

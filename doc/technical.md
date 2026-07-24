@@ -21,6 +21,7 @@
 - 原算法：Floyd–Steinberg、Atkinson、Noise、Ordered 均由原脚本生成；产品只修改原 `#ditherAlgorithm` value 并 dispatch change。
 - 头像：优先读 `?avatar_url`，否则通过 Aigram 用户接口读 `head_url`；CORS fetch 为 blob 后创建 File，经 DataTransfer 写入原 `#upload` 并 dispatch change，因此复用原 FileReader/Canvas 流程。
 - 移动构图：产品隐藏原 sidebar，按屏宽把原 `asciiWidth` 改为 58–78，输出仍是原 `<pre>`，没有截图或替代滤镜。
+- 标题构图：父层等宽标题锁定位于 guest shell 下方；320px 宽时 iframe 内原 `<pre>` 下移 58px，标题与字符头像保持独立轮廓，390px 档仍居中。
 - 交互：点按或横扫每 42px 调一次 `cycleAlgorithm()`；真实用户操作记录唯一算法，幽灵演示只改输出不计完成。
 - 生命周期：0.08 可见前 iframe 无 src；主体转换仅在输入事件执行，无常驻 RAF；pagehide 卸载 iframe。
 - 回退：头像接口、CORS、fetch 或 File 解码失败只输出 warning，原奔马仍是完整可玩的视觉。

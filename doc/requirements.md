@@ -6,7 +6,7 @@
 
 ## 2. Visual Design
 
-基线完整保留 Mike Bespalov 原作的深色侧栏、所有生成参数、等宽字符输出和默认奔马图。产品模式隐藏参数面板，让原 `<pre>` 字符场占满竖屏；仅保留 4 段 1px 刻痕和 Material `touch_app` 幽灵手，无标题、设备框或按钮。
+基线完整保留 Mike Bespalov 原作的深色侧栏、所有生成参数、等宽字符输出和默认奔马图。产品模式隐藏参数面板，让原 `<pre>` 字符场占满竖屏；加入顶部终端式 `ASCII AURA` 标题锁定，仅保留 4 段 1px 刻痕和 Material `touch_app` 幽灵手，无设备框或按钮。
 
 ## 3. Game Mechanics
 

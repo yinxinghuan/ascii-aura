@@ -14,6 +14,10 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <div class="aa__veil" aria-live="polite">
       <i aria-hidden="true"></i><span>${zh ? '字符正在聚拢' : 'GATHERING GLYPHS'}</span>
     </div>
+    <header class="aa__title-lockup">
+      <span>[04·04] :: PORTRAIT SIGNAL</span>
+      <h1><b>ASCII</b><b>AURA</b></h1>
+    </header>
     <div class="aa__ghost" aria-hidden="true">
       <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a1.5 1.5 0 0 1 3 0v2.74-5.74a1.5 1.5 0 0 1 3 0v5.74-4.74a1.5 1.5 0 0 1 3 0v5.15c.32-.1.66-.15 1-.15a3 3 0 0 1 3 3v1.9c0 4.75-3.85 8.6-8.6 8.6h-.76a7.6 7.6 0 0 1-5.38-2.23L2.6 17.11a1.75 1.75 0 0 1 2.47-2.48L9 18.55V11.24Z"/></svg>
     </div>
@@ -69,7 +73,11 @@ const productCss = `
     filter: contrast(1.35);
   }
   @media (max-width: 340px) {
-    body.ve-product #ascii-art { font-size: 4.7px; line-height: 4.7px; }
+    body.ve-product #ascii-art {
+      font-size: 4.7px;
+      line-height: 4.7px;
+      transform: translateY(58px);
+    }
   }
 `;
 
