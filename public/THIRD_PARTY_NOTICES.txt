@@ -1,0 +1,12 @@
+ASCII Aura — Third-Party Notices
+================================
+
+Monospace (ASCII art generator)
+Copyright (c) Mike Bespalov / Mikhail Bespalov
+Original: https://codepen.io/Mikhail-Bespalov/pen/JoPqYrz
+License: MIT (public CodePen)
+
+The baseline snapshot retains the original HTML, CSS, canvas pixel pipeline,
+Floyd-Steinberg / Atkinson / Noise / Ordered dithering, character sets, edge
+detection, controls and default horse image. Product changes operate the
+original controls and file input rather than replacing the generator.
