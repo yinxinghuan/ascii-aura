@@ -1,0 +1,8 @@
+{
+  "endpoint": "https://chat.aiwaves.tech/aigram/api/gen-image",
+  "origin": "https://aigram.app",
+  "generated_at": "2026-07-24T18:01:10.120495+00:00",
+  "generated_url": "https://cdn.aiwaves.tech/prod/telegram/avatar/0/1784916065539623.webp",
+  "prompt": "A mysterious human portrait emerging from a storm of tiny luminous square pixels, dots and short line segments, one half of the face photographic and the other half dissolving into an ordered green phosphor particle field, black void, analog terminal glow, elegant cybernetic aura, intimate eye contact. Only abstract geometric particles: no alphabet, no glyphs, no code, no readable characters. Square 1:1 cinematic editorial key art, full bleed to every edge, one unmistakable central subject, dramatic depth, sophisticated contemporary color grading, high-end digital art, readable silhouette at tiny thumbnail size. Keep the central subject inside the middle 60 percent and leave the upper 22 percent as visually calm atmospheric space for a title. Bottom 20 percent contains only secondary atmosphere. ABSOLUTELY NO TEXT, NO LETTERS, NO WORDS, NO NUMBERS, NO LOGOS, NO WATERMARK, NO UI, NO PHONE, NO DEVICE FRAME, NO POSTER BORDER, NO MOCKUP, NO APP SCREEN.",
+  "postprocess": "center-crop to 1024 square; raster title overlay in top safe area"
+}
