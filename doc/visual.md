@@ -33,16 +33,16 @@
 ## 7. Assets
 
 - baseline 默认图：原作 `horse.png`，通过浏览器原尺寸 710×510 抽取并本地化为 `horse.jpg`。
-- product：用户头像；失败回退奔马。
+- product：默认使用当前用户头像；加载层必须覆盖“取头像 → 解码 → 原算法首次重算”的过程，失败才回退奔马。
 
 ## 8. Anti-patterns
 
 - 禁止自己重写近似抖动器。
-- 禁止 crossOrigin 直接挂 R2 头像；使用已验证的 CORS fetch→blob，失败回退。
+- 禁止把头像作为普通 `<img>` 覆盖字符场；必须经原 Canvas 像素与 ASCII 算法重算。平台 CDN 返回通用二进制 MIME 时先按 URL 后缀修正，再进入 FileReader。
 - 禁止幽灵手只移动而不 dispatch 原 select change。
 
 ## 9. Vertical-slice acceptance
 
 - baseline 所有面板和默认马 ASCII 与原 CodePen一致。
 - 产品头像/回退、四算法触控和完整高潮在 390/320 可用。
-- 无外部运行时资源和绝对路径。
+- 构建内资源全部使用相对路径；唯一动态外部图像是平台返回的当前用户头像 URL，失败不影响回退。

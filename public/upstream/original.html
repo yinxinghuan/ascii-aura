@@ -327,21 +327,21 @@ function gaussianKernel2D(sigma, kernelSize) {
   const kernel = [];
   const half = Math.floor(kernelSize / 2);
   let sum = 0;
-  for (let y = -half; y <= half; y++) {if (window.CP.shouldStopExecution(0)) break;
+  for (let y = -half; y <= half; y++) {
     const row = [];
-    for (let x = -half; x <= half; x++) {if (window.CP.shouldStopExecution(1)) break;
+    for (let x = -half; x <= half; x++) {
       const value = Math.exp(-(x * x + y * y) / (2 * sigma * sigma));
       row.push(value);
       sum += value;
-    }window.CP.exitedLoop(1);
+    }
     kernel.push(row);
   }
   // Normalize the kernel.
-  window.CP.exitedLoop(0);for (let y = 0; y < kernelSize; y++) {if (window.CP.shouldStopExecution(2)) break;
-    for (let x = 0; x < kernelSize; x++) {if (window.CP.shouldStopExecution(3)) break;
+  for (let y = 0; y < kernelSize; y++) {
+    for (let x = 0; x < kernelSize; x++) {
       kernel[y][x] /= sum;
-    }window.CP.exitedLoop(3);
-  }window.CP.exitedLoop(2);
+    }
+  }
   return kernel;
 }
 
@@ -352,21 +352,21 @@ function convolve2D(img, kernel) {
   const kernelSize = kernel.length,
   half = Math.floor(kernelSize / 2);
   const output = [];
-  for (let y = 0; y < height; y++) {if (window.CP.shouldStopExecution(4)) break;
+  for (let y = 0; y < height; y++) {
     output[y] = [];
-    for (let x = 0; x < width; x++) {if (window.CP.shouldStopExecution(5)) break;
+    for (let x = 0; x < width; x++) {
       let sum = 0;
-      for (let ky = 0; ky < kernelSize; ky++) {if (window.CP.shouldStopExecution(6)) break;
-        for (let kx = 0; kx < kernelSize; kx++) {if (window.CP.shouldStopExecution(7)) break;
+      for (let ky = 0; ky < kernelSize; ky++) {
+        for (let kx = 0; kx < kernelSize; kx++) {
           const yy = y + ky - half;
           const xx = x + kx - half;
           let pixel = yy >= 0 && yy < height && xx >= 0 && xx < width ? img[yy][xx] : 0;
           sum += pixel * kernel[ky][kx];
-        }window.CP.exitedLoop(7);
-      }window.CP.exitedLoop(6);
+        }
+      }
       output[y][x] = sum;
-    }window.CP.exitedLoop(5);
-  }window.CP.exitedLoop(4);
+    }
+  }
   return output;
 }
 
@@ -379,12 +379,12 @@ function differenceOfGaussians2D(gray, sigma1, sigma2, kernelSize) {
   const height = gray.length,
   width = gray[0].length;
   const dog = [];
-  for (let y = 0; y < height; y++) {if (window.CP.shouldStopExecution(8)) break;
+  for (let y = 0; y < height; y++) {
     dog[y] = [];
-    for (let x = 0; x < width; x++) {if (window.CP.shouldStopExecution(9)) break;
+    for (let x = 0; x < width; x++) {
       dog[y][x] = blurred1[y][x] - blurred2[y][x];
-    }window.CP.exitedLoop(9);
-  }window.CP.exitedLoop(8);
+    }
+  }
   return dog;
 }
 
@@ -392,47 +392,47 @@ function differenceOfGaussians2D(gray, sigma1, sigma2, kernelSize) {
 function applySobel2D(img, width, height) {
   const mag = [],
   angle = [];
-  for (let y = 0; y < height; y++) {if (window.CP.shouldStopExecution(10)) break;
+  for (let y = 0; y < height; y++) {
     mag[y] = [];
     angle[y] = [];
-    for (let x = 0; x < width; x++) {if (window.CP.shouldStopExecution(11)) break;
+    for (let x = 0; x < width; x++) {
       mag[y][x] = 0;
       angle[y][x] = 0;
-    }window.CP.exitedLoop(11);
-  }window.CP.exitedLoop(10);
+    }
+  }
   const kernelX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]];
   const kernelY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]];
-  for (let y = 1; y < height - 1; y++) {if (window.CP.shouldStopExecution(12)) break;
-    for (let x = 1; x < width - 1; x++) {if (window.CP.shouldStopExecution(13)) break;
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
       let Gx = 0,Gy = 0;
-      for (let ky = -1; ky <= 1; ky++) {if (window.CP.shouldStopExecution(14)) break;
-        for (let kx = -1; kx <= 1; kx++) {if (window.CP.shouldStopExecution(15)) break;
+      for (let ky = -1; ky <= 1; ky++) {
+        for (let kx = -1; kx <= 1; kx++) {
           const pixel = img[y + ky][x + kx];
           Gx += pixel * kernelX[ky + 1][kx + 1];
           Gy += pixel * kernelY[ky + 1][kx + 1];
-        }window.CP.exitedLoop(15);
-      }window.CP.exitedLoop(14);
+        }
+      }
       const g = Math.sqrt(Gx * Gx + Gy * Gy);
       mag[y][x] = g;
       let theta = Math.atan2(Gy, Gx) * (180 / Math.PI);
       if (theta < 0) theta += 180;
       angle[y][x] = theta;
-    }window.CP.exitedLoop(13);
-  }window.CP.exitedLoop(12);
+    }
+  }
   return { mag, angle };
 }
 
 // Non-maximum suppression to thin out the edges.
 function nonMaxSuppression(mag, angle, width, height) {
   const suppressed = [];
-  for (let y = 0; y < height; y++) {if (window.CP.shouldStopExecution(16)) break;
+  for (let y = 0; y < height; y++) {
     suppressed[y] = [];
-    for (let x = 0; x < width; x++) {if (window.CP.shouldStopExecution(17)) break;
+    for (let x = 0; x < width; x++) {
       suppressed[y][x] = 0;
-    }window.CP.exitedLoop(17);
-  }window.CP.exitedLoop(16);
-  for (let y = 1; y < height - 1; y++) {if (window.CP.shouldStopExecution(18)) break;
-    for (let x = 1; x < width - 1; x++) {if (window.CP.shouldStopExecution(19)) break;
+    }
+  }
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
       const currentMag = mag[y][x];
       let neighbor1 = 0,neighbor2 = 0;
       const theta = angle[y][x];
@@ -454,8 +454,8 @@ function nonMaxSuppression(mag, angle, width, height) {
         neighbor2 = mag[y + 1][x + 1];
       }
       suppressed[y][x] = currentMag >= neighbor1 && currentMag >= neighbor2 ? currentMag : 0;
-    }window.CP.exitedLoop(19);
-  }window.CP.exitedLoop(18);
+    }
+  }
   return suppressed;
 }
 
@@ -509,21 +509,21 @@ function generateASCII(img) {
   const imageData = ctx.getImageData(0, 0, asciiWidth, asciiHeight);
   const data = imageData.data;
   let gray = [],grayOriginal = [];
-  for (let i = 0; i < data.length; i += 4) {if (window.CP.shouldStopExecution(20)) break;
+  for (let i = 0; i < data.length; i += 4) {
     let lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
     if (invertEnabled) lum = 255 - lum;
     let adjusted = clamp(contrastFactor * (lum - 128) + 128 + brightness, 0, 255);
     gray.push(adjusted);
     grayOriginal.push(adjusted);
-  }window.CP.exitedLoop(20);
+  }
 
   let ascii = "";
   if (document.querySelector('input[name="edgeMethod"]:checked').value === 'sobel') {
     const threshold = parseInt(document.getElementById('edgeThreshold').value, 10);
     gray = applyEdgeDetection(gray, asciiWidth, asciiHeight, threshold);
-    for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(21)) break;
+    for (let y = 0; y < asciiHeight; y++) {
       let line = "";
-      for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(22)) break;
+      for (let x = 0; x < asciiWidth; x++) {
         const idx = y * asciiWidth + x;
         if (ignoreWhite && grayOriginal[idx] === 255) {
           line += " ";
@@ -531,15 +531,15 @@ function generateASCII(img) {
         }
         const computedLevel = Math.round(gray[idx] / 255 * (nLevels - 1));
         line += gradient.charAt(computedLevel);
-      }window.CP.exitedLoop(22);
+      }
       ascii += line + "\n";
-    }window.CP.exitedLoop(21);
+    }
   } else if (ditheringEnabled) {
     if (ditherAlgorithm === 'floyd') {
       // Floyd–Steinberg dithering
-      for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(23)) break;
+      for (let y = 0; y < asciiHeight; y++) {
         let line = "";
-        for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(24)) break;
+        for (let x = 0; x < asciiWidth; x++) {
           const idx = y * asciiWidth + x;
           if (ignoreWhite && grayOriginal[idx] === 255) {line += " ";continue;}
           let computedLevel = Math.round(gray[idx] / 255 * (nLevels - 1));
@@ -558,14 +558,14 @@ function generateASCII(img) {
           if (x + 1 < asciiWidth && y + 1 < asciiHeight) {
             gray[idx + asciiWidth + 1] = clamp(gray[idx + asciiWidth + 1] + error * (1 / 16), 0, 255);
           }
-        }window.CP.exitedLoop(24);
+        }
         ascii += line + "\n";
-      }window.CP.exitedLoop(23);
+      }
     } else if (ditherAlgorithm === 'atkinson') {
       // Atkinson dithering
-      for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(25)) break;
+      for (let y = 0; y < asciiHeight; y++) {
         let line = "";
-        for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(26)) break;
+        for (let x = 0; x < asciiWidth; x++) {
           const idx = y * asciiWidth + x;
           if (ignoreWhite && grayOriginal[idx] === 255) {line += " ";continue;}
           let computedLevel = Math.round(gray[idx] / 255 * (nLevels - 1));
@@ -591,23 +591,23 @@ function generateASCII(img) {
           if (y + 2 < asciiHeight) {
             gray[idx + 2 * asciiWidth] = clamp(gray[idx + 2 * asciiWidth] + diffusion, 0, 255);
           }
-        }window.CP.exitedLoop(26);
+        }
         ascii += line + "\n";
-      }window.CP.exitedLoop(25);
+      }
     } else if (ditherAlgorithm === 'noise') {
       // Noise dithering
-      for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(27)) break;
+      for (let y = 0; y < asciiHeight; y++) {
         let line = "";
-        for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(28)) break;
+        for (let x = 0; x < asciiWidth; x++) {
           const idx = y * asciiWidth + x;
           if (ignoreWhite && grayOriginal[idx] === 255) {line += " ";continue;}
           const noise = (Math.random() - 0.5) * (255 / nLevels);
           const noisyValue = clamp(gray[idx] + noise, 0, 255);
           let computedLevel = Math.round(noisyValue / 255 * (nLevels - 1));
           line += gradient.charAt(computedLevel);
-        }window.CP.exitedLoop(28);
+        }
         ascii += line + "\n";
-      }window.CP.exitedLoop(27);
+      }
     } else if (ditherAlgorithm === 'ordered') {
       // Ordered dithering using a 4x4 Bayer matrix.
       const bayer = [
@@ -617,9 +617,9 @@ function generateASCII(img) {
       [15, 7, 13, 5]];
 
       const matrixSize = 4;
-      for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(29)) break;
+      for (let y = 0; y < asciiHeight; y++) {
         let line = "";
-        for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(30)) break;
+        for (let x = 0; x < asciiWidth; x++) {
           const idx = y * asciiWidth + x;
           if (ignoreWhite && grayOriginal[idx] === 255) {line += " ";continue;}
           const p = gray[idx] / 255;
@@ -629,22 +629,22 @@ function generateASCII(img) {
           let computedLevel = Math.floor(valueWithDither * nLevels);
           if (computedLevel >= nLevels) computedLevel = nLevels - 1;
           line += gradient.charAt(computedLevel);
-        }window.CP.exitedLoop(30);
+        }
         ascii += line + "\n";
-      }window.CP.exitedLoop(29);
+      }
     }
   } else {
     // Simple mapping without dithering.
-    for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(31)) break;
+    for (let y = 0; y < asciiHeight; y++) {
       let line = "";
-      for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(32)) break;
+      for (let x = 0; x < asciiWidth; x++) {
         const idx = y * asciiWidth + x;
         if (ignoreWhite && grayOriginal[idx] === 255) {line += " ";continue;}
         const computedLevel = Math.round(gray[idx] / 255 * (nLevels - 1));
         line += gradient.charAt(computedLevel);
-      }window.CP.exitedLoop(32);
+      }
       ascii += line + "\n";
-    }window.CP.exitedLoop(31);
+    }
   }
   document.getElementById('ascii-art').textContent = ascii;
 }
@@ -652,8 +652,8 @@ function generateASCII(img) {
 // Apply simple Sobel edge detection on a 1D grayscale array.
 function applyEdgeDetection(gray, width, height, threshold) {
   let edges = new Array(width * height).fill(255);
-  for (let y = 1; y < height - 1; y++) {if (window.CP.shouldStopExecution(33)) break;
-    for (let x = 1; x < width - 1; x++) {if (window.CP.shouldStopExecution(34)) break;
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
       let idx = y * width + x;
       let a = gray[(y - 1) * width + (x - 1)];
       let b = gray[(y - 1) * width + x];
@@ -673,8 +673,8 @@ function applyEdgeDetection(gray, width, height, threshold) {
       let magVal = Math.sqrt(Gx * Gx + Gy * Gy);
       let normalized = magVal / 1442 * 255;
       edges[idx] = normalized > threshold ? 0 : 255;
-    }window.CP.exitedLoop(34);
-  }window.CP.exitedLoop(33);
+    }
+  }
   return edges;
 }
 
@@ -700,16 +700,16 @@ function generateContourASCII(img) {
   const data = imageData.data;
   let gray2d = [];
   const contrastFactor = 259 * (contrastValue + 255) / (255 * (259 - contrastValue));
-  for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(35)) break;
+  for (let y = 0; y < asciiHeight; y++) {
     gray2d[y] = [];
-    for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(36)) break;
+    for (let x = 0; x < asciiWidth; x++) {
       const idx = (y * asciiWidth + x) * 4;
       let lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
       if (invertEnabled) lum = 255 - lum;
       lum = clamp(contrastFactor * (lum - 128) + 128 + brightness, 0, 255);
       gray2d[y][x] = lum;
-    }window.CP.exitedLoop(36);
-  }window.CP.exitedLoop(35);
+    }
+  }
 
   const sigma1 = 0.5,sigma2 = 1.0,kernelSize = 3;
   const dog = differenceOfGaussians2D(gray2d, sigma1, sigma2, kernelSize);
@@ -718,9 +718,9 @@ function generateContourASCII(img) {
   const threshold = parseInt(document.getElementById('dogEdgeThreshold').value, 10);
 
   let ascii = "";
-  for (let y = 0; y < asciiHeight; y++) {if (window.CP.shouldStopExecution(37)) break;
+  for (let y = 0; y < asciiHeight; y++) {
     let line = "";
-    for (let x = 0; x < asciiWidth; x++) {if (window.CP.shouldStopExecution(38)) break;
+    for (let x = 0; x < asciiWidth; x++) {
       if (suppressedMag[y][x] > threshold) {
         let adjustedAngle = (angle[y][x] + 90) % 180;
         let edgeChar = adjustedAngle < 22.5 || adjustedAngle >= 157.5 ? "-" :
@@ -730,9 +730,9 @@ function generateContourASCII(img) {
       } else {
         line += " ";
       }
-    }window.CP.exitedLoop(38);
+    }
     ascii += line + "\n";
-  }window.CP.exitedLoop(37);
+  }
   document.getElementById('ascii-art').textContent = ascii;
 }
 
@@ -767,7 +767,7 @@ function downloadPNG() {
 
   // Determine the maximum line width.
   let maxLineWidth = 0;
-  for (let i = 0; i < lines.length; i++) {if (window.CP.shouldStopExecution(39)) break;
+  for (let i = 0; i < lines.length; i++) {
     const lineWidth = tempCtx.measureText(lines[i]).width;
     if (lineWidth > maxLineWidth) {
       maxLineWidth = lineWidth;
@@ -775,7 +775,7 @@ function downloadPNG() {
   }
 
   // Calculate the required text dimensions.
-  window.CP.exitedLoop(39);const lineHeight = fontSize; // Basic line height.
+  const lineHeight = fontSize; // Basic line height.
   const textWidth = Math.ceil(maxLineWidth);
   const textHeight = Math.ceil(lines.length * lineHeight);
 
@@ -798,12 +798,12 @@ function downloadPNG() {
   offCtx.fillStyle = document.body.classList.contains('light-mode') ? "#000" : "#eee";
 
   // Draw each line of the ASCII art onto the canvas with the margin offset.
-  for (let i = 0; i < lines.length; i++) {if (window.CP.shouldStopExecution(40)) break;
+  for (let i = 0; i < lines.length; i++) {
     offCtx.fillText(lines[i], borderMargin, borderMargin + i * lineHeight);
   }
 
   // Convert the canvas content to a blob and trigger a download.
-  window.CP.exitedLoop(40);offCanvas.toBlob(function (blob) {
+  offCanvas.toBlob(function (blob) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'ascii_art.png';
@@ -817,12 +817,16 @@ function downloadPNG() {
 document.getElementById('upload').addEventListener('change', function (e) {
   const file = e.target.files[0];
   if (!file) return;
+  window.__ASCII_UPLOADED__ = true;
   const reader = new FileReader();
   reader.onload = function (event) {
     const img = new Image();
     img.onload = function () {
       currentImage = img;
       generateASCII(img);
+      window.dispatchEvent(new CustomEvent('ascii-source-rendered', {
+        detail: { source: 'upload' }
+      }));
     };
     img.src = event.target.result;
   };
@@ -927,8 +931,12 @@ window.addEventListener('load', function () {
   defaultImg.crossOrigin = "Anonymous";
   defaultImg.src = "./horse.jpg";
   defaultImg.onload = function () {
+    if (window.__ASCII_UPLOADED__) return;
     currentImage = defaultImg;
     generateASCII(defaultImg);
+    window.dispatchEvent(new CustomEvent('ascii-source-rendered', {
+      detail: { source: 'default' }
+    }));
   };
 });
 //# sourceURL=pen.js

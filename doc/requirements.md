@@ -11,8 +11,9 @@
 ## 3. Game Mechanics
 
 - `?baseline=1` 加载固定 HTML/CSS/JS 与本地化的 710×510 默认马图，所有控制和下载能力不变。
-- 产品读取当前 Aigram 用户 `head_url`；以 CORS fetch 获得 blob，经 `DataTransfer` 写入原 `#upload` 文件输入并 dispatch change，完整复用原 FileReader/Canvas/ASCII 管线。
-- 头像为空、10 秒接口超时、CORS、fetch 或解码失败时保留原奔马，不阻塞画面。
+- 产品默认读取当前 Aigram 用户 `head_url`；以 CORS fetch 获得头像字节，按 URL 后缀修正平台 CDN 可能返回的 `application/octet-stream` MIME，再经 `DataTransfer` 写入原 `#upload` 文件输入并 dispatch change，完整复用原 FileReader/Canvas/ASCII 管线。
+- 产品加载层等待头像经原算法完成首次字符重算后再退场；头像为空、4 秒接口超时、CORS、fetch 或解码失败时保留原奔马，不显示空画面。
+- 本地和视觉 QA 可用 `?avatar_url=<公网图片>` 覆盖平台头像；baseline 永远使用原奔马。
 - 产品按屏宽把原 `asciiWidth` 设为 58–78 字符；不改变原生成算法。
 - 单次点按或每横扫 42px，依次切换 `floyd / atkinson / noise / ordered` 原 select 并 dispatch change。
 - 用户真实操作集齐 4 种算法后，字符场反相、提亮 1.6 秒；5 秒后清空 4 段。

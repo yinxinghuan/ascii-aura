@@ -43,6 +43,7 @@ let moved = false;
 let audio: AudioContext | null = null;
 const visited = new Set<string>();
 const algorithms = ['floyd', 'atkinson', 'noise', 'ordered'];
+const profileTimeoutMs = 4000;
 
 const productCss = `
   html, body, .layout, .main-content { width: 100%; height: 100%; overflow: hidden; }
@@ -153,30 +154,71 @@ function scheduleGhost(): void {
   }, 3200);
 }
 
-async function injectAvatar(upload: HTMLInputElement): Promise<void> {
+function imageMime(url: string, responseType: string): string {
+  if (responseType.startsWith('image/')) return responseType;
+  const pathname = new URL(url, location.href).pathname.toLowerCase();
+  if (pathname.endsWith('.webp')) return 'image/webp';
+  if (pathname.endsWith('.png')) return 'image/png';
+  if (pathname.endsWith('.gif')) return 'image/gif';
+  return 'image/jpeg';
+}
+
+function waitForAvatarRender(): Promise<boolean> {
+  const target = frame.contentWindow;
+  if (!target) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(() => {
+      target.removeEventListener('ascii-source-rendered', onRendered);
+      resolve(false);
+    }, 1800);
+    const onRendered = (event: Event): void => {
+      if ((event as CustomEvent<{ source?: string }>).detail?.source !== 'upload') return;
+      window.clearTimeout(timer);
+      target.removeEventListener('ascii-source-rendered', onRendered);
+      resolve(true);
+    };
+    target.addEventListener('ascii-source-rendered', onRendered);
+  });
+}
+
+async function injectAvatar(upload: HTMLInputElement): Promise<boolean> {
   let url = params.get('avatar_url') || '';
   try {
     if (!url && isInAigram && telegramId) {
-      const profile = await callAigramAPI<AigramResponse<Profile>>(
-        `/note/telegram/user/get/info/by/telegram_id?telegram_id=${encodeURIComponent(telegramId)}`,
-      );
+      const profile = await Promise.race([
+        callAigramAPI<AigramResponse<Profile>>(
+          `/note/telegram/user/get/info/by/telegram_id?telegram_id=${encodeURIComponent(telegramId)}`,
+        ),
+        new Promise<never>((_, reject) => {
+          window.setTimeout(() => reject(new Error('profile timeout')), profileTimeoutMs);
+        }),
+      ]);
       url = profile?.data?.head_url || '';
     }
-    if (!url) return;
-    const response = await fetch(url, { mode: 'cors', credentials: 'omit' });
+    if (!url) return false;
+    const response = await fetch(url, {
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'force-cache',
+    });
     if (!response.ok) throw new Error(`avatar ${response.status}`);
-    const blob = await response.blob();
-    const file = new File([blob], 'avatar-image', { type: blob.type || 'image/jpeg' });
+    const type = imageMime(url, response.headers.get('content-type') || '');
+    const file = new File([await response.arrayBuffer()], `avatar.${type.split('/')[1]}`, { type });
     const transfer = new DataTransfer();
     transfer.items.add(file);
     upload.files = transfer.files;
+    const rendered = waitForAvatarRender();
     upload.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!await rendered) throw new Error('avatar decode timeout');
+    root.classList.add('is-personalized');
+    return true;
   } catch (cause) {
     console.warn('Avatar fallback retained', cause);
+    return false;
   }
 }
 
-frame.addEventListener('load', () => {
+frame.addEventListener('load', async () => {
   try {
     doc = frame.contentDocument;
     if (!doc) throw new Error('Missing same-origin frame document');
@@ -211,12 +253,12 @@ frame.addEventListener('load', () => {
         art?.releasePointerCapture(event.pointerId);
         scheduleGhost();
       });
-      void injectAvatar(upload);
+      await injectAvatar(upload);
     }
     window.setTimeout(() => {
       veil.classList.add('is-gone');
       scheduleGhost();
-    }, baseline ? 520 : 920);
+    }, baseline ? 520 : 240);
   } catch (cause) {
     console.error(cause);
     veil.classList.add('is-gone');
