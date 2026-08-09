@@ -19,7 +19,7 @@
 
 - 基线：`?baseline=1` 只加载本地原作快照，侧栏、上传、亮度/对比度/模糊、4 种抖动、6 种字符集、边缘检测、复制/下载全部保留。
 - 原算法：Floyd–Steinberg、Atkinson、Noise、Ordered 均由原脚本生成；产品只修改原 `#ditherAlgorithm` value 并 dispatch change。
-- 头像：优先读 `?avatar_url`，否则通过 Aigram 用户接口读 `head_url`；接口最多等待 4 秒。CORS fetch 后按响应头与 URL 后缀把 `application/octet-stream` 归一为 `image/webp`、`image/png` 或 `image/jpeg`，再创建 File，经 DataTransfer 写入原 `#upload` 并 dispatch change。父层等待 iframe 的 `ascii-source-rendered(source=upload)` 后才撤掉加载层，因此用户首先看到的是头像字符场。
+- 头像：优先读 `?avatar_url`，否则通过 Aigram 用户接口读 `head_url`；接口最多等待 4 秒。产品层先把原生成器 `contrast` 设为 `72`（约 `1.78×` 对比度系数），再将 CORS fetch 的响应按 URL 后缀从 `application/octet-stream` 归一为 `image/webp`、`image/png` 或 `image/jpeg`，创建 File，经 DataTransfer 写入原 `#upload` 并 dispatch change。对比度因此在原 Canvas 灰度采样后、抖动和字符映射前生效，而不是作为成品 CSS 滤镜。父层等待 iframe 的 `ascii-source-rendered(source=upload)` 后才撤掉加载层，因此用户首先看到的是高对比度头像字符场。
 - 移动构图：产品隐藏原 sidebar，按屏宽把原 `asciiWidth` 改为 58–78，输出仍是原 `<pre>`，没有截图或替代滤镜。
 - 标题构图：父层等宽标题锁定位于 guest shell 下方；320px 宽时 iframe 内原 `<pre>` 下移 58px，标题与字符头像保持独立轮廓，390px 档仍居中。
 - 交互：点按或横扫每 42px 调一次 `cycleAlgorithm()`；真实用户操作记录唯一算法，幽灵演示只改输出不计完成。

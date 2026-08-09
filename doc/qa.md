@@ -54,3 +54,9 @@
 - 无头像回退：`_qa/ui/avatar-default-v2/fallback-horse-320x568.jpg`。
 - 原版基线与 Atkinson 控件重算：`_qa/ui/avatar-default-v2/baseline-recheck-390x844.jpg`。
 - 最终结果：P0/P1 均关闭；头像人脸轮廓、标题安全区、反相完成态与奔马回退均通过。
+
+## 头像高对比度预处理回归（2026-08-09）
+
+- 产品模式在头像上传转换前把原生成器 `contrast` 设为 `72`；浏览器实测 iframe 输入值为 `72`、输出 2449 个字符，且无控制台错误。
+- `?baseline=1` 的 `contrast` 仍为 `0`，原作基线未被产品预设污染。
+- 390×844 platform-layout 证据：`_qa/ui/high-contrast-v1/product-390x844.png`。测试头像使用仓库内非个人化 `horse.jpg`，不固化用户头像。

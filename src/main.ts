@@ -44,6 +44,7 @@ let audio: AudioContext | null = null;
 const visited = new Set<string>();
 const algorithms = ['floyd', 'atkinson', 'noise', 'ordered'];
 const profileTimeoutMs = 4000;
+const avatarContrast = 72;
 
 const productCss = `
   html, body, .layout, .main-content { width: 100%; height: 100%; overflow: hidden; }
@@ -225,8 +226,9 @@ frame.addEventListener('load', async () => {
     art = doc.querySelector<HTMLElement>('#ascii-art');
     algorithm = doc.querySelector<HTMLSelectElement>('#ditherAlgorithm');
     const width = doc.querySelector<HTMLInputElement>('#asciiWidth');
+    const contrast = doc.querySelector<HTMLInputElement>('#contrast');
     const upload = doc.querySelector<HTMLInputElement>('#upload');
-    if (!art || !algorithm || !width || !upload) throw new Error('Missing original ASCII controls');
+    if (!art || !algorithm || !width || !contrast || !upload) throw new Error('Missing original ASCII controls');
     if (!baseline) {
       const style = doc.createElement('style');
       style.dataset.productLayer = 'ascii-aura';
@@ -235,6 +237,9 @@ frame.addEventListener('load', async () => {
       doc.body.classList.add('ve-product');
       width.value = String(Math.max(58, Math.min(78, Math.floor(innerWidth / 5))));
       width.dispatchEvent(new Event('input', { bubbles: true }));
+      // The upstream generator reads this value before dithering and glyph mapping.
+      // Raising contrast here preserves detail better than filtering the finished text.
+      contrast.value = String(avatarContrast);
       art.addEventListener('pointerdown', (event) => {
         startX = lastStepX = event.clientX;
         moved = false;
