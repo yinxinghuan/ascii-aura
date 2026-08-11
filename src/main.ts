@@ -5,8 +5,8 @@ type Profile = { head_url?: string };
 
 const params = new URLSearchParams(location.search);
 const baseline = params.get('baseline') === '1';
-const zh = localStorage.getItem('game_locale') !== 'en'
-  && (localStorage.getItem('game_locale') === 'zh' || navigator.language.toLowerCase().startsWith('zh'));
+const zh = alteruLocalStorage.getItem('game_locale') !== 'en'
+  && (alteruLocalStorage.getItem('game_locale') === 'zh' || navigator.language.toLowerCase().startsWith('zh'));
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <main class="aa ${baseline ? 'aa--baseline' : 'aa--product'}">
