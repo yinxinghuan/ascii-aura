@@ -1,4 +1,5 @@
-import { callAigramAPI, isInAigramNow, getTelegramId, type AigramResponse } from './shared/runtime/bridge';
+import { callAigramAPI, type AigramResponse } from './shared/runtime/bridge';
+import { waitForAigramIdentity } from './shared/runtime/identity-ready';
 import './style.css';
 
 type Profile = { head_url?: string };
@@ -185,10 +186,11 @@ function waitForAvatarRender(): Promise<boolean> {
 async function injectAvatar(upload: HTMLInputElement): Promise<boolean> {
   let url = params.get('avatar_url') || '';
   try {
-    if (!url && isInAigramNow() && getTelegramId()!) {
+    const telegramId = url ? null : await waitForAigramIdentity();
+    if (!url && telegramId) {
       const profile = await Promise.race([
         callAigramAPI<AigramResponse<Profile>>(
-          `/note/telegram/user/get/info/by/telegram_id?telegram_id=${encodeURIComponent(getTelegramId()!)}`,
+          `/note/telegram/user/get/info/by/telegram_id?telegram_id=${encodeURIComponent(telegramId)}`,
         ),
         new Promise<never>((_, reject) => {
           window.setTimeout(() => reject(new Error('profile timeout')), profileTimeoutMs);
